@@ -1,0 +1,118 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>br.com.wmw.integrador.front</groupId>
+	<artifactId>integrador-front</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Projeto Integrador Frontend</name>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.totalcross</groupId>
+			<artifactId>totalcross-sdk</artifactId>
+			<version>7.1.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.java.dev.jna</groupId>
+			<artifactId>jna</artifactId>
+			<version>5.13.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.java.dev.jna</groupId>
+			<artifactId>jna-platform</artifactId>
+			<version>5.13.0</version>
+		</dependency>
+
+		<!-- SLF4J - Resolve o warning de logger -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-simple</artifactId>
+			<version>2.0.9</version>
+		</dependency>
+
+		<!--  JUnit 4 - Framework de testes  -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.13.2</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!--  Mockito - Para criar mocks  -->
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>3.12.4</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<repositories>
+		<repository>
+			<id>totalcross-repo</id>
+			<name>ip-172-31-40-140-releases</name>
+			<url>https://maven.totalcross.com/artifactory/repo1</url>
+		</repository>
+	</repositories>
+
+	<pluginRepositories>
+		<pluginRepository>
+			<id>totalcross-repo</id>
+			<name>ip-172-31-40-140-releases</name>
+			<url>https://maven.totalcross.com/artifactory/repo1</url>
+		</pluginRepository>
+	</pluginRepositories>
+
+	<build>
+		<finalName>FrontIntegradorMainWindow</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.1</version>
+				<configuration>
+					<source>1.8</source>
+					<target>1.8</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>com.totalcross</groupId>
+				<artifactId>totalcross-maven-plugin</artifactId>
+				<version>2.0.4</version>
+				<configuration>
+					<name>${project.name}</name>
+					<platforms>
+					 	<platform>-win32</platform>
+						<platform>-android</platform>
+						<platform>-linux</platform>
+						<platform>-linux_arm</platform>
+					</platforms>
+				</configuration>
+				<executions>
+					<execution>
+						<id>post-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>retrolambda</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>post-package</id>
+						<phase>package</phase>
+						<goals>
+							<goal>package</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
